@@ -1,0 +1,3 @@
+This marker file identifies the ScreenHop workspace root.
+Development scripts refuse to run unless they find it next to Package.swift.
+Do not copy it elsewhere.

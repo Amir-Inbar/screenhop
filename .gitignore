@@ -1,0 +1,16 @@
+# SwiftPM build output (inside the workspace)
+/.build/
+# Local tool caches and temp dir used by scripts/dev.sh
+/.build-local/
+# Packaging staging directories (Phase 5)
+/build/
+
+# Local developer tooling, not part of the project
+/.venv/
+/.omc/
+.DS_Store
+
+# IDE and editor settings (machine-specific)
+/.idea/
+*.xcuserstate
+/.swiftpm/
