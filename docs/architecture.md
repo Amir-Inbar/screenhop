@@ -18,6 +18,35 @@ Line Tools. We evaluated Lua + Hammerspoon and Python + PyObjC first:
 The previous Hammerspoon prototype worked because of the public `AXFullScreen`
 Accessibility attribute; that attribute is all we need.
 
+## Overview
+
+```mermaid
+flowchart LR
+    user([Hotkey ⌃⌥N]) --> HK[HotKeyCenter<br/>Carbon RegisterEventHotKey]
+    subgraph App["ScreenHop (menu bar app)"]
+        AM[AppModel] --> UI[Settings / menu / HUD]
+    end
+    HK --> AM
+    AM --> MC
+    subgraph Core["ScreenHopCore (pure, unit-tested)"]
+        MC[MoveCoordinator] --> ME[MoveEngine<br/>Full Screen state machine]
+        ME --> DR[DisplayResolver + Geometry]
+        ME -. protocol .-> WH{{WindowHandle}}
+        DR -. protocol .-> DP{{DisplayProvider}}
+        ME -. protocol .-> CL{{Clock}}
+    end
+    subgraph Mac["ScreenHopMac (adapters)"]
+        AX[AXWindow<br/>Accessibility API]
+        SD[SystemDisplays<br/>CoreGraphics / NSScreen]
+    end
+    WH --> AX
+    DP --> SD
+    AX --> W[(Focused window)]
+```
+
+Tests replace the three protocols with fakes (`FakeWindow`, `FakeDisplays`,
+`FakeClock`). Key decisions are recorded as ADRs in [`docs/adr/`](adr/).
+
 ## Modules
 
 ```
