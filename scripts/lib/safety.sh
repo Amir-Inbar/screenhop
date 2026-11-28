@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 # ScreenHop shared safety checks for shell tooling. POSIX sh. Sourced by
 # scripts/dev.sh and scripts/package.sh.
 #

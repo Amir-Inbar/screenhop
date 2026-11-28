@@ -20,6 +20,7 @@ set -eu
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd -P) || { echo "package.sh: cannot resolve script directory" >&2; exit 1; }
 SAFETY_PROGRAM=package.sh
+# shellcheck source=lib/safety.sh
 . "$SCRIPT_DIR/lib/safety.sh"
 resolve_workspace "$SCRIPT_DIR"   # sets ROOT and HOME_REAL, or exits
 fail() { safety_fail "$@"; }
@@ -55,7 +56,7 @@ for arch in arm64 x86_64; do
 done
 BIN_ARM="$ROOT/.build/arm64-apple-macosx/release/ScreenHop"
 BIN_X86="$ROOT/.build/x86_64-apple-macosx/release/ScreenHop"
-[ -f "$BIN_ARM" ] && [ -f "$BIN_X86" ] || fail "release binaries not found"
+if [ ! -f "$BIN_ARM" ] || [ ! -f "$BIN_X86" ]; then fail "release binaries not found"; fi
 
 # 2. App bundle.
 APP="$OUT/ScreenHop.app"
