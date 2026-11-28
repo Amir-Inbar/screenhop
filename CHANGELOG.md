@@ -4,6 +4,18 @@ All notable changes to ScreenHop are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Architecture Decision Records in `docs/adr/` (native Swift, pure core with
+  platform adapters, state-verified Full Screen moves).
+- Mermaid architecture diagram and a Design decisions section in the README.
+- Secret scanning with gitleaks on every push and pull request, Dependabot
+  updates for GitHub Actions, pre-commit hooks and `.editorconfig`.
+
+### Changed
+- Build scripts pass shellcheck (no behaviour change).
+
 ## [1.0.0-beta.1] - 2026-11-14
 
 First public beta.
