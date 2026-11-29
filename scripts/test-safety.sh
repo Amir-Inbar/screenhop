@@ -6,6 +6,7 @@
 # a command that writes. The fake home "/Users/example-home" is never touched.
 set -u
 
+# shellcheck source=lib/safety.sh
 . "$(cd "$(dirname "$0")" && pwd -P)/lib/safety.sh"
 
 H=/Users/example-home

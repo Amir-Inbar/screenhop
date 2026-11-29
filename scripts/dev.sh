@@ -11,6 +11,7 @@ set -eu
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd -P) || { echo "dev.sh: cannot resolve script directory" >&2; exit 1; }
 SAFETY_PROGRAM=dev.sh
+# shellcheck source=lib/safety.sh
 . "$SCRIPT_DIR/lib/safety.sh"
 resolve_workspace "$SCRIPT_DIR"   # sets ROOT and HOME_REAL, or exits
 fail() { safety_fail "$@"; }
@@ -48,7 +49,7 @@ make_app() {
 
   # Stop a running dev instance first: matched by the exact dev binary path,
   # so no other process (including any Hammerspoon) can be affected.
-  pkill -f "^$APP_BIN" 2>/dev/null && sleep 1 || true
+  if pkill -f "^$APP_BIN" 2>/dev/null; then sleep 1; fi
 
   # Copy to a temp name, then rename over the old binary (atomic replace).
   cp "$ROOT/.build/debug/ScreenHop" "$APP/Contents/MacOS/.ScreenHop.new"

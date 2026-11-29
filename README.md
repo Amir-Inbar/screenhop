@@ -379,6 +379,19 @@ docs/              architecture, security, release process, test checklist
 - [Release process](docs/release.md)
 - [Manual test checklist](docs/manual-test-checklist.md)
 
+## Design decisions
+
+The reasoning behind the main choices, with the alternatives we rejected:
+
+| Decision | Instead of | Why | ADR |
+|---|---|---|---|
+| Native Swift + SwiftPM | Bundled Hammerspoon, Python + PyObjC | Own app identity and Accessibility entry, no bundled runtime or telemetry, builds with the free Command Line Tools | [0001](docs/adr/0001-native-swift.md) |
+| Pure `ScreenHopCore` behind `WindowHandle` / `DisplayProvider` / `Clock` protocols | Logic calling Accessibility and CoreGraphics directly | The move engine and numbering are unit-tested with fakes and run without monitors. The adapters stay thin. | [0002](docs/adr/0002-pure-core-with-platform-adapters.md) |
+| Poll real window state with bounded timeouts | Fixed sleeps between Full Screen steps | Never claims a success it didn't observe. Fast apps finish fast. Failures are specific and recoverable. | [0003](docs/adr/0003-verify-state-instead-of-fixed-delays.md) |
+
+See [docs/architecture.md](docs/architecture.md) for a diagram and the full
+move algorithm.
+
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. See
